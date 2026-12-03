@@ -1,0 +1,94 @@
+
+/* Contenedor principal */
+:host {
+  display: block;
+  min-height: 100vh;
+  padding: 40px 20px;
+  background: #f4f6f9;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+/* Título */
+h1 {
+  text-align: center;
+  color: #2c3e50;
+  font-size: 32px;
+  margin-bottom: 35px;
+  font-weight: 700;
+}
+
+/* Tarjetas de productos */
+.card {
+  max-width: 500px;
+  margin: 15px auto;
+  padding: 22px 25px;
+  background: #ffffff;
+  border-radius: 12px;
+  border-left: 5px solid #3498db;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Efecto hover */
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* Nombre del platillo */
+.card h2 {
+  margin: 0 0 12px;
+  color: #34495e;
+  font-size: 21px;
+}
+
+/* Precio */
+.card p {
+  margin: 0;
+  color: #27ae60;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+/* Mensaje sin productos */
+p:not(.card p) {
+  text-align: center;
+  color: #7f8c8d;
+  font-size: 16px;
+}
+
+/* Botón Inicio */
+button {
+  display: block;
+  margin: 35px auto 0;
+  padding: 12px 28px;
+  background: #3498db;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+button:hover {
+  background: #217dbb;
+  transform: scale(1.04);
+}
+
+/* Adaptación a móviles */
+@media (max-width: 600px) {
+  :host {
+    padding: 25px 15px;
+  }
+
+  h1 {
+    font-size: 26px;
+  }
+
+  .card {
+    padding: 18px;
+  }
+}
