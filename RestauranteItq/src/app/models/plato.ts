@@ -7,5 +7,4 @@ export interface Plato{
     categoriaId: number;
     categoria: string;
 
-
 }

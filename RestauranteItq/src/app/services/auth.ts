@@ -74,5 +74,10 @@ private router = inject(Router);
     this.router.navigate(['/login']);
 
   }
+
+  tieneRol(...roles: string[]) {
+
+    return this.usuario() && roles.includes(this.usuario()!.rol);
+  }
 }
 
