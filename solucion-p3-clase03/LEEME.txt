@@ -1,0 +1,37 @@
+Solución III parcial matutino · Clase 3 · Panel del administrador (08-12-2026)
+Proyecto: RestauranteItq (Angular) + API C# en http://localhost:5205
+
+Copia dentro de RestauranteItq/src/app/:
+  app.routes.ts                 arreglo de SoloAdmin (ya no se pisa el rolGuard),
+                                rutas /admin/platos (lista), /admin/platos/nuevo,
+                                /admin/platos/:id, /sin-permiso y ** al final
+  pages/plato-lista/*           tabla de platos con Editar y Eliminar (confirmación Sí/No)
+  paginas/sin-permiso/*         página 403 (template en línea)
+  inicio.ts                     saludo con nombre y rol; "Administrar platos" solo para Administrador
+  services/menu-api.ts          mensajesDeError() con 0, 400, 401, 403 y 404
+
+No cambia: plato-form (al guardar ya vuelve a /admin/platos, que ahora es la lista),
+auth.guard.ts, rolguard.ts, auth.interceptor.ts, services/auth.ts.
+
+RUTA B · para quien ya terminó el panel (cada carpeta es independiente)
+  rutaB-buscador/               buscador y filtro por categoría con computed()
+     plato-lista.ts / .html     reemplazan los de pages/plato-lista
+     agregar-a-plato-lista.css  pegar al final de plato-lista.css
+  rutaB-componente/             componente hijo con input() y output()
+     componentes/tarjeta-plato/ nuevo (ng g c componentes/tarjeta-plato)
+     carta-p/carta-p.ts / .html reemplazan los de carta-p: pedido con signal y total con computed
+  rutaB-volver/                 después del login vuelve a la página que pedías
+     auth.guard.ts              manda ?volver=<url pedida> al login
+     services/auth.ts           agrega limpiar() (borrar sin navegar) · salir() lo usa
+     paginas/login/login.ts     lee ?volver y navega ahí
+
+Para probar:
+  1. API: dotnet run (puerto 5205) · ng serve -o
+  2. Sin sesión entra a /admin/platos  -> te manda a /login
+  3. Con un usuario que NO es Administrador -> /sin-permiso
+  4. Con el Administrador -> lista; Nuevo, Editar y Eliminar funcionan
+  5. F12 > Network: DELETE /platos/5 -> 204 y Request Headers con Authorization: Bearer ...
+  6. En la API, el DELETE debe exigir el rol Administrador (si no, cualquiera con token borra)
+
+Detalle pendiente: carta-p.css usa .card pero carta-p.html usa class="plato";
+cambia .card por .plato en el CSS para que se vean las tarjetas.

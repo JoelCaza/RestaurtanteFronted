@@ -1,0 +1,5 @@
+/* Agrega esto al final de plato-lista.css */
+.filtros { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; }
+.filtros input, .filtros select { padding: 8px 12px; border: 1px solid #ccd3dd; border-radius: 8px; font-size: 15px; }
+.filtros input { flex: 1; }
+.filtros span { color: #7f8c8d; font-size: 14px; }

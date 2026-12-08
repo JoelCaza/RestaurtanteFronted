@@ -1,0 +1,14 @@
+:host { display: block; max-width: 900px; margin: 32px auto; padding: 0 16px; font-family: 'Segoe UI', Arial, sans-serif; }
+.barra { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+h1 { margin: 0; color: #2c3e50; }
+.btn { background: #3498db; color: #fff; padding: 10px 16px; border-radius: 8px; text-decoration: none; font-weight: 600; }
+table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,.08); }
+th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid #eceff4; }
+th { background: #f4f6f9; font-size: 13px; text-transform: uppercase; color: #7f8c8d; }
+.acciones { display: flex; gap: 8px; align-items: center; justify-content: flex-end; }
+.acciones a { color: #3498db; font-weight: 600; }
+button { border: 1px solid #ccd3dd; background: #fff; border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+.peligro { border-color: #e74c3c; color: #c0392b; }
+.peligro:hover { background: #e74c3c; color: #fff; }
+.error { background: #fdecea; color: #c0392b; padding: 10px 14px; border-radius: 8px; }
+.volver { display: inline-block; margin-top: 18px; color: #34495e; }

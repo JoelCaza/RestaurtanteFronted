@@ -1,0 +1,14 @@
+<h1>Menú del restaurante</h1>
+
+<p class="resumen">Tu pedido: {{ pedido().length }} platos · {{ total() | currency }}</p>
+
+<section class="menu">
+  @for (p of platos(); track p.id) {
+    <!-- [plato] entra al hijo · (agregar) sale del hijo -->
+    <app-tarjeta-plato [plato]="p" (agregar)="agregarAlPedido($event)" />
+  } @empty {
+    <p>Cargando el menú…</p>
+  }
+</section>
+
+<button type="button" routerLink="/">Inicio</button>

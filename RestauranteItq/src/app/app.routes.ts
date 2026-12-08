@@ -6,6 +6,7 @@ import { Login } from './paginas/login/login';
 import { authGuard } from './auth.guard';
 import { PlatoForm } from './pages/plato-form/plato-form';
 import { rolGuard } from './rolguard';
+import { SinPermiso } from './paginas/sin-permiso/sin-permiso';
 
 const SoloAdmin = {
 
@@ -21,7 +22,8 @@ export const routes: Routes = [
   { path: '', component: Inicio },
   { path: 'carta', component: CartaP },
   { path: 'pedido', component: Pedido },
-  { path: 'admin/platos', component: PlatoForm, ...SoloAdmin ,canActivate: [authGuard] },
-  { path: 'admin/platos/:id', component: PlatoForm, ...SoloAdmin , canActivate: [authGuard] },
+  { path: 'admin/platos', component: PlatoForm,  ...SoloAdmin  },
+  { path: 'admin/platos/:id', component: PlatoForm,  ...SoloAdmin },
+  {path : 'sinpermiso', component:SinPermiso },
   { path: 'login', component: Login }
 ];

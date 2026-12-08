@@ -1,0 +1,54 @@
+<header class="barra">
+  <h1>Platos del menú</h1>
+  <a class="btn" routerLink="/admin/platos/nuevo">+ Nuevo plato</a>
+</header>
+
+<!-- NUEVO · #caja es una variable de plantilla: apunta al input -->
+<div class="filtros">
+  <input #caja placeholder="Buscar plato…" (input)="busqueda.set(caja.value)">
+  <select #cat (change)="categoria.set(cat.value)">
+    <option value="">Todas las categorías</option>
+    @for (c of categorias(); track c) {
+      <option [value]="c">{{ c }}</option>
+    }
+  </select>
+  <span>{{ filtrados().length }} de {{ platos().length }}</span>
+</div>
+
+@if (error()) {
+  <p class="error" role="alert">{{ error() }}</p>
+}
+
+@if (cargando()) {
+  <p>Cargando platos…</p>
+} @else {
+  <table>
+    <thead>
+      <tr><th>Nombre</th><th>Categoría</th><th>Precio</th><th></th></tr>
+    </thead>
+    <tbody>
+      <!-- CAMBIA · se recorre filtrados() en vez de platos() -->
+      @for (p of filtrados(); track p.id) {
+        <tr>
+          <td>{{ p.nombre }}</td>
+          <td>{{ p.categoria }}</td>
+          <td>{{ p.precio | currency }}</td>
+          <td class="acciones">
+            @if (porBorrar() === p.id) {
+              <span>¿Eliminar?</span>
+              <button type="button" class="peligro" (click)="borrar(p.id)">Sí</button>
+              <button type="button" (click)="porBorrar.set(null)">No</button>
+            } @else {
+              <a [routerLink]="['/admin/platos', p.id]">Editar</a>
+              <button type="button" class="peligro" (click)="porBorrar.set(p.id)">Eliminar</button>
+            }
+          </td>
+        </tr>
+      } @empty {
+        <tr><td colspan="4">Ningún plato coincide con la búsqueda.</td></tr>
+      }
+    </tbody>
+  </table>
+}
+
+<a class="volver" routerLink="/">← Inicio</a>
