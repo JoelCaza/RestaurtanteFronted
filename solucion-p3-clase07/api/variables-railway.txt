@@ -1,0 +1,8 @@
+# Railway › tu servicio de la API › Variables › Raw Editor
+# (los ${{Postgres.X}} los completa Railway con la red privada)
+ConnectionStrings__Restaurante=Host=${{Postgres.PGHOST}};Port=${{Postgres.PGPORT}};Database=${{Postgres.PGDATABASE}};Username=${{Postgres.PGUSER}};Password=${{Postgres.PGPASSWORD}}
+Jwt__Key=OTRA-clave-larga-y-secreta-de-mas-de-32-caracteres
+App__UrlMenu=https://TU-PROYECTO.vercel.app/menu
+App__Origenes=https://TU-PROYECTO.vercel.app,http://localhost:4200
+Semilla__AdminCorreo=admin@itq.ec
+Semilla__AdminPassword=UNA-CLAVE-FUERTE

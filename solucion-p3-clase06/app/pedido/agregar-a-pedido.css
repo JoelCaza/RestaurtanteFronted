@@ -1,0 +1,9 @@
+/* Agrega esto al final de pedido.css */
+.obs { display: grid; gap: 6px; margin: 14px 0; font-weight: 600; }
+.obs textarea { font: inherit; padding: 10px; border: 1px solid #ccd3dd; border-radius: 8px; resize: vertical; }
+.mesa-info { color: #2c3e50; }
+.error { background: #fdecea; color: #c0392b; border-radius: 8px; padding: 10px 14px; }
+.enviar { background: #27ae60; color: #fff; border: 0; border-radius: 8px; padding: 10px 18px; font-weight: 700; cursor: pointer; }
+.enviar:disabled { background: #95a5a6; cursor: not-allowed; }
+.ok { border: 2px solid #27ae60; background: #eafaf1; border-radius: 14px; padding: 18px 22px; max-width: 460px; }
+.ok h2 { margin: 0 0 6px; color: #1e8449; }

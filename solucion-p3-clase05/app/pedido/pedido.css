@@ -1,0 +1,11 @@
+:host { display: block; max-width: 640px; margin: 32px auto; padding: 0 16px; font-family: 'Segoe UI', Arial, sans-serif; }
+table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,.08); }
+td { padding: 12px 14px; border-bottom: 1px solid #eceff4; }
+.cant { white-space: nowrap; }
+.cant button { width: 30px; height: 30px; border: 1px solid #ccd3dd; background: #fff; border-radius: 6px; cursor: pointer; }
+.cant b { display: inline-block; min-width: 26px; text-align: center; }
+.quitar { border: 1px solid #e74c3c; color: #c0392b; background: #fff; border-radius: 6px; padding: 5px 10px; cursor: pointer; }
+.total { text-align: right; font-size: 22px; font-weight: 700; color: #27ae60; }
+.acciones { display: flex; justify-content: space-between; align-items: center; }
+.acciones button { border: 1px solid #ccd3dd; background: #fff; border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+.acciones a { color: #3498db; font-weight: 600; }

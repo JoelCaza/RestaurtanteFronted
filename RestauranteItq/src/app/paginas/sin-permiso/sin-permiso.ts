@@ -1,9 +1,13 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { Auth } from '../../services/auth';
 
 @Component({
-  imports: [],
+  imports: [RouterLink],
   selector: 'app-sin-permiso',
   styleUrl: './sin-permiso.css',
   templateUrl: './sin-permiso.html',
 })
-export class SinPermiso {}
+export class SinPermiso {
+  auth = inject(Auth);
+}

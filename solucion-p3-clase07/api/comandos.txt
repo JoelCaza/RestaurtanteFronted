@@ -1,0 +1,16 @@
+# En la carpeta RestApi (donde está el .csproj)
+
+# 1. Cambiar el proveedor (misma versión mayor que tu EF Core: 9)
+dotnet remove package Microsoft.EntityFrameworkCore.SqlServer
+dotnet add package Npgsql.EntityFrameworkCore.PostgreSQL --version 9.0.4
+
+# 2. Migraciones nuevas para PostgreSQL (borra antes la carpeta Migrations)
+dotnet ef migrations add InicialPostgres --context RestauranteContext
+
+# 3. Probar en tu PC (la Semilla aplica la migración al arrancar)
+dotnet run
+
+# 4. Subir a GitHub (Railway despliega solo con cada push)
+git add .
+git commit -m "API lista para Railway: PostgreSQL, Dockerfile y semilla"
+git push

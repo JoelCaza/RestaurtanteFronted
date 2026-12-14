@@ -1,0 +1,13 @@
+angular.json › projects › RestauranteItq › architect › build › options
+BORRA estas tres entradas (la app pasa a ser 100 % del navegador, como en Vercel):
+
+    "server": "src/main.server.ts",
+    "outputMode": "server",
+    "ssr": {
+      "entry": "src/server.ts"
+    }
+
+Y en src/app/app.config.ts borra provideClientHydration() (y su import):
+ya no hay servidor que mande HTML para "hidratar".
+
+Comprueba con:  ng build   →  debe existir dist/RestauranteItq/browser/index.html

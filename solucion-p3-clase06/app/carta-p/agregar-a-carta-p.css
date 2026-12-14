@@ -1,0 +1,13 @@
+/* Agrega esto al final de carta-p.css */
+.mesa {
+  display: inline-block;
+  background: #2c3e50;
+  color: #fff;
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-weight: 600;
+}
+.mesa.sin {
+  background: #fdecea;
+  color: #c0392b;
+}

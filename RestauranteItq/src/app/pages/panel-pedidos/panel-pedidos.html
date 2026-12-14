@@ -1,0 +1,37 @@
+<p>panel-pedidos works!</p>
+<header class="barra">
+  <h1>Pedidos en curso</h1>
+  <span class="yo">{{ auth.usuario()?.nombre }} · {{ auth.usuario()?.rol }}</span>
+  <button type="button" (click)="cargar()">Actualizar</button>
+</header>
+
+@if (error()) {
+  <p class="error" role="alert">{{ error() }}</p>
+}
+
+@if (cargando()) {
+  <p>Cargando pedidos…</p>
+} @else {
+  <section class="tablero">
+    @for (c of columnas(); track c.estado) {
+      <div class="columna">
+        <h2>{{ c.estado }} <span>{{ c.pedidos.length }}</span></h2>
+        @for (p of c.pedidos; track p.id) {
+          <article class="tarjeta">
+            <b>#{{ p.id }} · Mesa {{ p.mesa }}</b>
+            <span>{{ p.total | currency }}</span>
+            @if (meToca(p)) {
+              <button type="button" (click)="avanzar(p)">{{ paso(p).accion }}</button>
+            } @else {
+              <small>Le toca a: {{ paso(p).rol }}</small>
+            }
+          </article>
+        } @empty {
+          <p class="vacio">Nada aquí</p>
+        }
+      </div>
+    }
+  </section>
+}
+
+<a class="volver" routerLink="/">← Inicio</a>

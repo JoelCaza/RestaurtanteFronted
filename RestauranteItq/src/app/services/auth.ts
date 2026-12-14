@@ -9,7 +9,7 @@ import { Router } from '@angular/router';
 export class Auth {
 private http = inject(HttpClient);
 private router = inject(Router);
-  private url = 'http://localhost:5205/auth';
+  private url = 'http://restauranteitq.runasp.net/auth';
 
  
 

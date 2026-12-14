@@ -1,0 +1,8 @@
+# .env de tu PC (NO se sube a GitHub) · la base ahora es la de Railway
+# Datos de Railway › Postgres › Connect › Public Network
+ConnectionStrings__Restaurante=Host=XXXX.proxy.rlwy.net;Port=12345;Database=railway;Username=postgres;Password=LA_CLAVE_DE_RAILWAY
+Jwt__Key=una-clave-de-mas-de-32-caracteres-solo-para-tu-pc
+App__UrlMenu=http://localhost:4200/menu
+App__Origenes=http://localhost:4200
+Semilla__AdminCorreo=admin@itq.ec
+Semilla__AdminPassword=Admin2026*

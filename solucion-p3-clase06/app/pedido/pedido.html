@@ -1,0 +1,55 @@
+<h1>Tu pedido</h1>
+
+@if (confirmado(); as p) {
+  <section class="ok">
+    <h2>Pedido #{{ p.id }} enviado</h2>
+    <p>Mesa {{ p.mesa }} · Estado: <b>{{ p.estado }}</b></p>
+    <p class="total">Total: {{ p.total | currency }}</p>
+    <button type="button" (click)="confirmado.set(null)" routerLink="/carta">Pedir algo más</button>
+  </section>
+} @else if (carrito.items().length === 0) {
+  <p>Tu pedido está vacío.</p>
+  <a routerLink="/carta">Ver la carta</a>
+} @else {
+  <table>
+    <tbody>
+      @for (i of carrito.items(); track i.plato.id) {
+        <tr>
+          <td>{{ i.plato.nombre }}</td>
+          <td class="cant">
+            <button type="button" (click)="carrito.cambiar(i.plato.id, -1)">−</button>
+            <b>{{ i.cantidad }}</b>
+            <button type="button" (click)="carrito.cambiar(i.plato.id, 1)">+</button>
+          </td>
+          <td>{{ i.plato.precio * i.cantidad | currency }}</td>
+          <td><button type="button" class="quitar" (click)="carrito.quitar(i.plato.id)">Quitar</button></td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <p class="total">Total: {{ carrito.total() | currency }}</p>
+
+  <label class="obs">
+    Observación para la cocina
+    <textarea rows="2" maxlength="200" placeholder="sin ají, poco arroz…"
+      [value]="observacion()" (input)="observacion.set($any($event.target).value)"></textarea>
+  </label>
+
+  <p class="mesa-info">
+    @if (carrito.mesa()) { Se enviará a la <b>mesa {{ carrito.mesa() }}</b> }
+    @else { Sin mesa: escanea el QR de tu mesa }
+  </p>
+
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  }
+
+  <div class="acciones">
+    <button type="button" class="enviar" (click)="enviar()" [disabled]="enviando() || !carrito.mesa()">
+      {{ enviando() ? 'Enviando…' : 'Enviar a la cocina' }}
+    </button>
+    <button type="button" (click)="carrito.vaciar()">Vaciar</button>
+    <a routerLink="/carta">Seguir pidiendo</a>
+  </div>
+}

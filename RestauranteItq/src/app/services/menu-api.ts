@@ -6,7 +6,7 @@ import { HttpClient } from '@angular/common/http';
 
 export class MenuApi {
   private http = inject(HttpClient);
-  private url = 'http://localhost:5205/platos';
+  private url = 'http://restauranteitq.runasp.net/platos';
   platos() {
     return this.http.get<Plato[]>(this.url);
   }

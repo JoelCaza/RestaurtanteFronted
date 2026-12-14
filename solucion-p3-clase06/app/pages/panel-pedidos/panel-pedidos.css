@@ -1,0 +1,13 @@
+.barra { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.barra h1 { margin: 0; flex: 1; }
+.yo { background: #2c3e50; color: #fff; border-radius: 999px; padding: 4px 12px; font-size: 14px; }
+.error { background: #fdecea; color: #c0392b; border-radius: 8px; padding: 10px 14px; }
+.tablero { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 16px; }
+.columna { background: #f4f6f8; border-radius: 12px; padding: 12px; min-height: 200px; }
+.columna h2 { font-size: 16px; margin: 0 0 10px; display: flex; justify-content: space-between; }
+.columna h2 span { background: #fff; border-radius: 999px; padding: 0 10px; }
+.tarjeta { background: #fff; border-left: 5px solid #3498db; border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; display: grid; gap: 6px; }
+.tarjeta button { background: #27ae60; color: #fff; border: 0; border-radius: 8px; padding: 8px; font-weight: 700; cursor: pointer; }
+.tarjeta small { color: #7f8c8d; }
+.vacio { color: #95a5a6; font-size: 14px; }
+.volver { display: inline-block; margin-top: 16px; }

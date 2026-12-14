@@ -1,13 +1,14 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, Validators, FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { MenuApi } from '../../services/menu-api';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Plato } from '../../models/plato';
 import { CommonModule } from '@angular/common';
+import { toSignal } from '@angular/core/rxjs-interop';
 
 @Component({
-  imports: [ReactiveFormsModule, CommonModule],
+  imports: [ReactiveFormsModule, CommonModule,RouterLink],
   selector: 'app-plato-form',
   styleUrl: './plato-form.css',
   templateUrl: './plato-form.html',
@@ -17,6 +18,7 @@ export class PlatoForm {
   private fb = inject(FormBuilder);
   private platos = inject(MenuApi);
   private router = inject(Router);
+
 
   // null = crear · número = editar (viene de /admin/platos/:id)
   id: number | null =

@@ -1,27 +1,23 @@
 <h1>Menú del restaurante</h1>
 
-<section class="menu">
+<a class="resumen" routerLink="/pedido">
+  Tu pedido: {{ carrito.cantidad() }} platos · {{ carrito.total() | currency }}
+</a>
 
-  @for (p of platos(); track p.id) {
-
-    <article class="plato">
-
-      <h2>{{ p.nombre }}</h2>
-
-      <p>{{ p.descripcion }}</p>
-
-      <b>{{ p.precio | currency }}</b>
-
-      <p>Categoría: {{ p.categoria }}</p>
-
-    </article>
-
-  } @empty {
-
-    <p>Cargando el menú…</p>
-
+  @if (carrito.mesa()) {
+    <p class="mesa">Mesa {{ carrito.mesa() }}</p>
   }
-
+<section class="menu">
+  @for (p of platos(); track p.id) {
+    <article class="plato">
+      <h2>{{ p.nombre }}</h2>
+      <p>{{ p.descripcion }}</p>
+      <b>{{ p.precio | currency }}</b>
+      <button type="button" (click)="carrito.agregar(p)">Agregar al pedido</button>
+    </article>
+  } @empty {
+    <p>Cargando el menú…</p>
+  }
 </section>
 
 <button type="button" routerLink="/">Inicio</button>

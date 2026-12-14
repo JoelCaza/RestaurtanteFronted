@@ -1,1 +1,7 @@
-<p>sin-permiso works!</p>
+<section class="sin-permiso">
+    <h1>403 · Sin permiso</h1>
+    <p>Hola, {{ auth.usuario()?.nombre }}.
+        Tu rol es <b>{{ auth.usuario()?.rol }}</b>.</p>
+    <p>Esta página es solo para el Administrador.</p>
+    <a routerLink="/">Volver al inicio</a>
+</section>

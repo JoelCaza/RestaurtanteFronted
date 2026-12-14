@@ -1,0 +1,30 @@
+<h1>Tu pedido</h1>
+
+@if (carrito.items().length === 0) {
+  <p>Tu pedido está vacío.</p>
+  <a routerLink="/carta">Ver la carta</a>
+} @else {
+  <table>
+    <tbody>
+      @for (i of carrito.items(); track i.plato.id) {
+        <tr>
+          <td>{{ i.plato.nombre }}</td>
+          <td class="cant">
+            <button type="button" (click)="carrito.cambiar(i.plato.id, -1)">−</button>
+            <b>{{ i.cantidad }}</b>
+            <button type="button" (click)="carrito.cambiar(i.plato.id, 1)">+</button>
+          </td>
+          <td>{{ i.plato.precio * i.cantidad | currency }}</td>
+          <td><button type="button" class="quitar" (click)="carrito.quitar(i.plato.id)">Quitar</button></td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <p class="total">Total: {{ carrito.total() | currency }}</p>
+
+  <div class="acciones">
+    <button type="button" (click)="carrito.vaciar()">Vaciar</button>
+    <a routerLink="/carta">Seguir pidiendo</a>
+  </div>
+}
